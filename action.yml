@@ -11,9 +11,9 @@ inputs:
     required: false
     default: ${{ github.token }}
   wait-seconds:
-    description: "Seconds to wait before looking for a PR above, so `gt submit` can push it. Hosted runners bill each job by the started minute, so 50 keeps a skip at 1 minute."
+    description: "Seconds to wait before looking for a PR above, so `gt submit` can push it. At 45, a skipped job bills 1 minute."
     required: false
-    default: "60"
+    default: "45"
 
 outputs:
   skip:
