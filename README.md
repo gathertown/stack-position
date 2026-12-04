@@ -39,7 +39,7 @@ A job skipped by its `if:` reports `skipped`, which passes a required check. On 
 
 Anything else sets `skip` to `false`, including a failed API call. A broken lookup runs CI.
 
-The action waits 60 seconds first, because `gt submit` pushes the PRs above this one after it.
+The action waits 60 seconds first, because `gt submit` pushes the PRs above this one after it. Set `wait-seconds` to change that. Hosted runners bill each job by the started minute, so a 60-second wait bills 2 minutes and 50 bills 1.
 
 ## Run CI below the top
 
@@ -50,6 +50,7 @@ Create a `ci/run-full` label in your repo. Add it to a PR, then re-run the skipp
 | Input          | Default        | Description                                                                                     |
 | -------------- | -------------- | ----------------------------------------------------------------------------------------------- |
 | `github-token` | `github.token` | Lists PRs, reads labels and compares commits. Needs `contents: read` and `pull-requests: read`. |
+| `wait-seconds` | `60`           | Seconds to wait before looking for a PR above, so `gt submit` can push it.                      |
 
 ## Outputs
 
