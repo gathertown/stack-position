@@ -4,11 +4,10 @@
 # contains this PR's head commit, and this PR has no ci/run-full label. Every other path writes
 # skip=false, so a broken lookup runs CI.
 #
-# Requires GH_TOKEN, GH_REPO, HEAD_REF, HEAD_SHA and PR_NUMBER from action.yml.
+# Requires GH_TOKEN, GH_REPO, HEAD_REF, HEAD_SHA, PR_NUMBER and WAIT_SECONDS from action.yml.
 
 set -euo pipefail
 
-WAIT_SECONDS=60
 LABEL="ci/run-full"
 
 run_ci() {
@@ -18,6 +17,10 @@ run_ci() {
 
 # gt submit pushes a stack bottom-up and parks each PR on graphite-base/N while it pushes. The PR
 # above this one may not exist or point here yet when this PR's event fires.
+if [[ ! "$WAIT_SECONDS" =~ ^[0-9]+$ ]]; then
+  echo "::error title=stack-position::wait-seconds must be a whole number of seconds, got '$WAIT_SECONDS'"
+  exit 1
+fi
 sleep "$WAIT_SECONDS"
 
 # A ci/ branch is a bot's fix PR on this branch. It never runs CI, so it can't be the top.

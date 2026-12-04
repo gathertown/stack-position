@@ -10,6 +10,10 @@ inputs:
     description: "Token that can list PRs, read labels, and compare commits. Needs `contents: read` and `pull-requests: read`."
     required: false
     default: ${{ github.token }}
+  wait-seconds:
+    description: "Seconds to wait before looking for a PR above, so `gt submit` can push it. At 45, a skipped job bills 1 minute."
+    required: false
+    default: "45"
 
 outputs:
   skip:
@@ -28,4 +32,5 @@ runs:
         HEAD_REF: ${{ github.head_ref }}
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
+        WAIT_SECONDS: ${{ inputs.wait-seconds }}
       run: '"$GITHUB_ACTION_PATH/stack-position.sh"'
